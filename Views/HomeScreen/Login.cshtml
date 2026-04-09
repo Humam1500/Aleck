@@ -1,0 +1,72 @@
+﻿@model Aleck.Models.User
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تسجيل الدخول- ALECK</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * { font-family: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+    </style>
+</head>
+<body class="register-page">
+
+    <header class="topbar">
+        <div class="container nav-wrapper">
+            <div class="logo">ALECK</div>
+
+            <nav class="nav-center">
+                <a asp-controller="HomeScreen" asp-action="homescreen">الرئيسية</a>
+                <a asp-controller="HomeScreen" asp-action="to_market">التسوق</a>
+                <a asp-controller="HomeScreen" asp-action="buy_page">الشراء</a>
+            </nav>
+
+            <div class="nav-icons">
+                <a href="#"><i class="fa-regular fa-user"></i></a>
+                <a href="#"><i class="fa-regular fa-heart"></i></a>
+                <a href="#"><i class="fa-solid fa-cart-shopping"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="register-main">
+        <div class="bg-shape shape-left-top"></div>
+        <div class="bg-shape shape-left-bottom"></div>
+        <div class="bg-shape shape-right"></div>
+
+        <section class="register-card">
+            <h1>تسجيل الدخول</h1>
+            <p class="subtitle">سجل الدخول في موقع ألك</p>
+
+            <form class="register-form" method="post" asp-controller="Account" asp-action="Login">
+               
+                <div class="field">
+                    <label>البريد الإلكتروني <span>*</span></label>
+                    <input type="email" placeholder="قم بإدخال بريدك الإلكتروني" asp-for="Email" />
+                </div>
+
+                <div class="field">
+                    <label>كلمة المرور <span>*</span></label>
+                    <input type="password" placeholder="ادخال كلمة مرور" asp-for="Password" />
+                    
+                </div>
+
+                <button type="submit" class="btn btn-primary">تسجيل الدخول</button>
+
+                <button type="button" class="btn btn-google">
+                    <i class="fa-brands fa-google"></i>
+                    تسجيل الدخول مع Google
+                </button>
+
+                <p class="switch-link">
+                    لا تملك حساب؟
+                    <a asp-controller="HomeScreen" asp-action="Register">انشئ حساب</a>
+                </p>
+            </form>
+        </section>
+    </main>
+
+</body>
+</html>

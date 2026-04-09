@@ -1,0 +1,1172 @@
+﻿@model List<Aleck.Models.Product>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALECK Store</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    }
+
+    body {
+      background: #f7f7f7;
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1320px;
+      margin: auto;
+    }
+
+    /* Header */
+    header {
+      background: #edf5fc;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 5;
+    }
+
+    .header-inner {
+      width: 92%;
+      max-width: 1320px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-direction: row-reverse;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #30a4ff;
+      font-weight: 700;
+      font-size: 34px;
+    }
+
+    .logo-bag {
+      width: 36px;
+      height: 36px;
+      border: 2px solid #58b7ff;
+      border-radius: 8px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #58b7ff;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .logo-bag::before {
+      content: "";
+      width: 16px;
+      height: 8px;
+      border: 2px solid #58b7ff;
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
+      position: absolute;
+      top: -8px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 55px;
+      list-style: none;
+      align-items: center;
+      font-size: 19px;
+      font-weight: 700;
+      color: #222;
+    }
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 27px;
+      color: #111;
+      flex-direction: row-reverse;
+    }
+
+    .cart-wrap {
+      position: relative;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: #ff4d64;
+      color: white;
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    /* Hero */
+    .hero {
+      background: #edf5fc;
+      position: relative;
+      min-height: 650px;
+      overflow: hidden;
+      text-align: center;
+      padding-top: 95px;
+    }
+
+    .hero small {
+      display: inline-block;
+      padding: 6px 14px;
+      background: #ece5ff;
+      color: #6a4be8;
+      border-radius: 16px;
+      font-size: 13px;
+      margin-bottom: 22px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: 68px;
+      color: #41318d;
+      margin-bottom: 18px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      font-size: 26px;
+      color: #2196f3;
+      margin-bottom: 35px;
+      font-weight: 600;
+    }
+
+    .search-box {
+      width: 430px;
+      height: 58px;
+      margin: auto;
+      background: white;
+      border: 1px solid #d7d7d7;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      color: #999;
+      font-size: 22px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+      direction: rtl;
+    }
+
+    .hero-shape-1,
+    .hero-shape-2,
+    .hero-shape-3,
+    .hero-shape-4 {
+      position: absolute;
+      background: #9bdcf5;
+      opacity: .9;
+      transform: skewY(-7deg);
+    }
+
+    .hero-shape-1 {
+      width: 410px;
+      height: 65px;
+      left: -60px;
+      bottom: 175px;
+    }
+
+    .hero-shape-2 {
+      width: 390px;
+      height: 60px;
+      left: 0;
+      bottom: 120px;
+      background: #79d0ef;
+    }
+
+    .hero-shape-3 {
+      width: 460px;
+      height: 70px;
+      right: 70px;
+      bottom: 255px;
+      background: #78d0ef;
+    }
+
+    .hero-shape-4 {
+      width: 520px;
+      height: 70px;
+      right: -20px;
+      bottom: 200px;
+      background: #b8e5f5;
+    }
+
+    /* Slider */
+    .slider-section {
+      margin-top: -10px;
+      padding-top: 10px;
+    }
+
+    .slider-row {
+      width: 95%;
+      max-width: 1500px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 220px 1fr 220px;
+      gap: 28px;
+      align-items: center;
+      direction: ltr;
+    }
+
+    .side-banner,
+    .main-banner {
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .side-banner {
+      height: 315px;
+      background: linear-gradient(to bottom, #5ca5d8 0%, #5ca5d8 53%, #dfeaf8 75%, #a8dff1 100%);
+    }
+
+    .main-banner {
+      height: 315px;
+      background: linear-gradient(180deg, #78b5f3 0%, #eadcf7 34%, #d8c9f0 60%, #d6eef9 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 35px 40px;
+      direction: rtl;
+    }
+
+    .banner-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .main-banner .arrow-left { left: 16px; }
+    .main-banner .arrow-right { right: 16px; }
+
+    .side-banner::after {
+      content: "شعار";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .banner-text {
+      color: white;
+      width: 44%;
+      position: relative;
+    }
+
+    .banner-tag {
+      display: inline-block;
+      background: #f4d9f0;
+      color: #9b638d;
+      border-radius: 16px;
+      padding: 8px 16px;
+      font-size: 15px;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .banner-title {
+      font-size: 55px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #fdf5f0;
+    }
+
+    .banner-big {
+      font-size: 150px;
+      line-height: 1;
+      font-weight: 900;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .banner-products {
+      width: 48%;
+      height: 100%;
+      display: flex;
+      align-items: end;
+      justify-content: space-evenly;
+      gap: 12px;
+    }
+
+    .product-bottle {
+      border-radius: 10px;
+      background: white;
+      position: relative;
+      box-shadow: 0 10px 18px rgba(0,0,0,0.08);
+    }
+
+    .p1 { width: 56px; height: 110px; background: #f5f5f5; }
+    .p2 { width: 75px; height: 140px; background: #0e5ca3; }
+    .p3 { width: 85px; height: 175px; background: #f8fbff; }
+    .p4 { width: 65px; height: 150px; background: #f4d6dd; }
+    .p5 { width: 48px; height: 105px; background: #8b6238; }
+
+    .product-bottle::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 26px;
+      height: 14px;
+      border-radius: 6px 6px 0 0;
+      background: inherit;
+      filter: brightness(0.95);
+    }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .slider-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cfcfcf;
+      display: inline-block;
+    }
+
+    .slider-dots span.active {
+      width: 18px;
+      border-radius: 8px;
+      background: #111;
+    }
+
+    /* Categories */
+    .categories {
+      width: 95%;
+      max-width: 1500px;
+      margin: 24px auto 34px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn,
+    .cat-arrow {
+      border: none;
+      background: #f1f2f4;
+      border-radius: 18px;
+      padding: 9px 18px;
+      font-size: 15px;
+      color: #666;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cat-arrow {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 20px;
+    }
+
+    .cat-btn.active {
+      background: #3aa6ff;
+      color: white;
+    }
+
+    /* Products */
+    .products {
+      width: 95%;
+      max-width: 1500px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px 34px;
+    }
+
+    .product-card {
+      position: relative;
+    }
+
+    .product-image {
+      height: 240px;
+      background: #f3f5f6;
+      border-radius: 3px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .img-laptop {
+      width: 220px;
+      height: 120px;
+      background: linear-gradient(145deg, #d8d8d8, #f2f2f2);
+      border-radius: 8px 8px 18px 18px;
+      transform: perspective(500px) rotateX(58deg);
+      position: relative;
+      box-shadow: 0 10px 14px rgba(0,0,0,0.08);
+    }
+
+    .img-phone {
+      width: 62px;
+      height: 125px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ff8bc1, #3ba2ff);
+      position: absolute;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+
+    .img-phone.back {
+      right: calc(50% - 35px);
+      top: 54px;
+      background: linear-gradient(180deg, #f2f2f2, #d9d9d9);
+      z-index: 1;
+    }
+
+    .img-phone.front {
+      left: calc(50% - 20px);
+      top: 72px;
+      z-index: 2;
+    }
+
+    .card-actions {
+      position: absolute;
+      top: 86px;
+      left: 22px;
+      display: flex;
+      gap: 10px;
+      z-index: 3;
+    }
+
+    .card-actions span {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      font-size: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .product-info {
+      padding-top: 16px;
+    }
+
+    .points {
+      color: #2aba70;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .product-title {
+      color: #2b2b2b;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .product-sub {
+      color: #9aa1ac;
+      font-size: 16px;
+      margin-top: 4px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: flex-start;
+      margin-bottom: 6px;
+      font-size: 18px;
+    }
+
+    .old-price {
+      color: #a7afb7;
+      text-decoration: line-through;
+      font-size: 18px;
+    }
+
+    .new-price {
+      color: #f2b321;
+      font-weight: 800;
+      font-size: 24px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: #8f97a3;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .meta-row .star {
+      color: #f2b321;
+      font-size: 16px;
+    }
+
+    .cart-icon-mini {
+      margin-top: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #edf1f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7c8693;
+      font-size: 16px;
+    }
+
+    /* More button */
+    .more-wrap {
+      text-align: center;
+      padding: 56px 0 82px;
+    }
+
+    .more-btn {
+      display: inline-block;
+      padding: 16px 72px;
+      border: 2px solid #66baf7;
+      color: #28a2ff;
+      background: transparent;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      background: #edf1f4;
+      padding: 72px 0 18px;
+    }
+
+    .footer-links {
+      width: 95%;
+      max-width: 1500px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+
+    .footer-col h4 {
+      color: #9da8b6;
+      font-size: 15px;
+      margin-bottom: 22px;
+      font-weight: 700;
+    }
+
+    .footer-col a {
+      display: block;
+      margin-bottom: 14px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #4b5261;
+    }
+
+    .footer-col a.new {
+      color: #2aba70;
+    }
+
+    .footer-bottom {
+      width: 95%;
+      max-width: 1500px;
+      margin: 52px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid #dde3e8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-direction: row-reverse;
+    }
+
+    .copyright {
+      color: #9aa4b2;
+      font-size: 18px;
+      direction: ltr;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #30a4ff;
+      font-weight: 700;
+      font-size: 34px;
+      direction: ltr;
+    }
+
+    @@media (max-width: 1200px) {
+      .hero h1 { font-size: 48px; }
+      .hero p { font-size: 20px; }
+      .slider-row { grid-template-columns: 140px 1fr 140px; }
+      .products { grid-template-columns: repeat(2, 1fr); }
+      .footer-links { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @@media (max-width: 768px) {
+      nav ul { gap: 18px; font-size: 14px; }
+      .header-icons { gap: 12px; font-size: 20px; }
+      .logo, .footer-logo { font-size: 24px; }
+      .hero h1 { font-size: 34px; }
+      .hero p { font-size: 16px; }
+      .search-box { width: 90%; height: 50px; font-size: 18px; }
+      .slider-row { grid-template-columns: 1fr; }
+      .side-banner { display: none; }
+      .products { grid-template-columns: 1fr; }
+      .footer-links { grid-template-columns: repeat(2, 1fr); }
+      .footer-bottom { flex-direction: column; gap: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+
+      <div class="logo">
+        <div class="logo-bag">ألك</div>
+        <span>ALECK</span>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#">الرئيسية</a></li>
+          <li><a asp-controller="HomeScreen" asp-action="to_market">التسوق</a></li>
+          <li><a asp-controller="HomeScreen" asp-action="buy_page">الشراء</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-icons">
+        <a asp-controller="HomeScreen" asp-action="Register">👤</a>
+        <a asp-controller="HomeScreen" asp-action="fav_page">♡</a>
+        <div class="cart-wrap">
+          <a asp-controller="HomeScreen" asp-action="cart_page">🛒</a>
+          <div class="cart-badge">1</div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <section class="hero">
+    <small>الربح</small>
+    <h1>ألك.. متجرك الألكتروني الذكي</h1>
+    <p>متسوقك الشخصي في عالم التسوق والدلالة، يجمع لك ما تحب في مكان واحد.</p>
+
+    <input type="text" class="search-box">...البحث</input>
+
+    <div class="hero-shape-1"></div>
+    <div class="hero-shape-2"></div>
+    <div class="hero-shape-3"></div>
+    <div class="hero-shape-4"></div>
+  </section>
+
+  <section class="slider-section">
+    <div class="slider-row">
+      <div class="side-banner"></div>
+
+      <div>
+          <!-- Main Banner with Product Carousel -->
+          <div class="main-banner">
+          <!-- Left Arrow Button: Navigate to previous carousel item -->
+          <button class="banner-arrow arrow-left" onclick="carouselPrev()">‹</button>
+          <!-- Right Arrow Button: Navigate to next carousel item -->
+          <button class="banner-arrow arrow-right" onclick="carouselNext()">›</button>
+
+          <!-- Banner Text Content -->
+          <div class="banner-text">
+            <div class="banner-tag">تألق يوم الرواتب</div>
+            <div class="banner-title">اعتني ببشرتك</div>
+            <div class="banner-big">90</div>
+          </div>
+
+          <!-- Product Carousel Container: Horizontally scrollable list of products -->
+          <div class="banner-products" id="carousel">
+            <div class="product-bottle p1"></div>
+            <div class="product-bottle p2"></div>
+            <div class="product-bottle p3"></div>
+            <div class="product-bottle p4"></div>
+            <div class="product-bottle p5"></div>
+          </div>
+        </div>
+
+        <!-- Carousel Dot Indicators: Shows which carousel item is currently active -->
+        <div class="slider-dots">
+          <span></span>
+          <span class="active"></span>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="side-banner"></div>
+    </div>
+  </section>
+
+  <!-- Category Filter Section: Dynamically loads categories from database and filters products -->
+  <div class="categories" id="categoriesScroll">
+    <!-- "All" button to show all products regardless of category -->
+    <button class="cat-btn active" onclick="filterByCategory(null)">الكل</button>
+    @{
+      // Retrieve categories from ViewBag and get the currently selected category ID
+      var categories = ViewBag.Categories as List<Aleck.Models.Category> ?? new List<Aleck.Models.Category>();
+      var selectedCat = ViewBag.SelectedCategoryId;
+    }
+    <!-- Loop through all categories and create filter buttons -->
+    <!-- Active class is applied to the currently selected category -->
+    @foreach(var cat in categories)
+    {
+      <button class="cat-btn @(selectedCat == cat.Id ? "active" : "")" onclick="filterByCategory(@cat.Id)">@cat.Name</button>
+    }
+    <!-- Scroll arrow buttons for horizontal scrolling of category list -->
+    <button class="cat-arrow" onclick="scrollCategories(-1)">›</button>
+    <button class="cat-arrow" onclick="scrollCategories(1)">‹</button>
+  </div>
+
+  <!-- Product Grid Section: Displays products in a 3-column responsive grid -->
+  <section class="products">
+        @{ 
+          // Retrieve list of favorite product IDs for the current user from ViewBag
+          var favIds = ViewBag.FavProductIds as List<int> ?? new List<int>(); 
+        }
+        <!-- Loop through all products in the current page and create product cards -->
+        @foreach( var item in Model)
+            {
+                <div class="product-card">
+                    <!-- Product Image Container with fixed height and overflow handling -->
+                    <div class="product-image">
+                        <img src="@item.ImageUrl" style="width:100%; height:100%; object-fit:cover; border-radius:3px;" />
+                        <!-- Card Action Buttons: Favorite and Share -->
+                        <div class="card-actions">
+                            <!-- Favorite Button: Posts to AddToFavorites action -->
+                            <!-- Changes color based on whether product is already favorited -->
+                            <form asp-controller="HomeScreen" asp-action="AddToFavorites" method="post" style="display:flex;align-items:center;justify-content:center;">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="productId" value="@item.Id" />
+                                <!-- Heart icon: filled (♥) if favorited, empty (♡) if not -->
+                                <button type="submit" title="Add to favorites" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.9);border:none;cursor:pointer;color:@(favIds.Contains(item.Id) ? "#ff4d64" : "#666");font-size:18px;box-shadow:0 2px 6px rgba(0,0,0,0.06);">
+                                    @(favIds.Contains(item.Id) ? "♥" : "♡")
+                                </button>
+                            </form>
+
+                            <!-- Share Button: Uses Web Share API or copies to clipboard -->
+                            <span class="share-btn" onclick="shareProduct('@item.Name', @item.Id)" style="cursor:pointer;">↗</span>
+                        </div>
+                    </div>
+                    <!-- Product Information Section -->
+                    <div class="product-info">
+                        <div class="points">120 نقاط</div>
+                        <div class="product-title">@item.Name</div>
+                        <div class="product-sub">@item.Description</div>
+                        <div class="price-row">
+                            <span class="old-price">3000</span>
+                            <span class="new-price">@item.Price</span>
+                        </div>
+                        <div class="meta-row">
+                            <span>x15 خصم</span>
+                            <!-- Product Details Link: Passes the product ID to show full product information -->
+                            <a class="more-btn" asp-controller="HomeScreen" asp-action="product_detials" asp-route-id="@item.Id">تفاصيل المنتج</a>
+                            <span><span class="star">★</span> 5.0(10)</span>
+                        </div>
+                        <!-- Add to Cart Button: Uses AJAX to add without redirecting -->
+                        <div class="cart-icon-mini" style="cursor:pointer;" title="إضافة إلى السلة">
+                            <!-- Add to Cart Form: Uses AJAX instead of redirect -->
+                            <form id="addToCartForm-@item.Id" method="post" style="display:inline;">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="productId" value="@item.Id" />
+                                <input type="hidden" name="quantity" value="1" />
+                                <button type="button" style="background:none;border:none;color:inherit;cursor:pointer;font-size:inherit;" onclick="addToCartAjax(event, @item.Id, '@item.Name')">🛒</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            }
+        </section>
+
+   <!-- Pagination Section: Shows "Show More" button only if there are more products on the next page -->
+   <div class="more-wrap">
+    @{
+      // Retrieve pagination information from ViewBag
+      var hasNextPage = ViewBag.HasNextPage;
+      var currentPage = ViewBag.CurrentPage;
+      var selectedCategoryId = ViewBag.SelectedCategoryId;
+    }
+    <!-- Display "Show More" button with link to next page while preserving category filter -->
+    @if (hasNextPage)
+    {
+      <a href="@Url.Action("homescreen", new { categoryId = selectedCategoryId, page = currentPage + 1 })" class="more-btn">عرض المزيد</a>
+    }
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>المنتجات</h4>
+        <a href="#">ملابس نسائية</a>
+        <a href="#">احذية رجالية</a>
+        <a href="#">اكسسوارات</a>
+        <a href="#">الكترونيات</a>
+        <a href="#">حقائب</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>المنتجات</h4>
+        <a href="#">ملابس نسائية</a>
+        <a href="#">احذية رجالية</a>
+        <a href="#">اكسسوارات</a>
+        <a href="#">الكترونيات</a>
+        <a href="#">حقائب</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>المنتجات</h4>
+        <a href="#">ملابس نسائية</a>
+        <a href="#">احذية رجالية</a>
+        <a href="#">اكسسوارات</a>
+        <a href="#">الكترونيات</a>
+        <a href="#">حقائب</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>المنتجات</h4>
+        <a href="#">ملابس نسائية</a>
+        <a href="#">احذية رجالية</a>
+        <a href="#">اكسسوارات</a>
+        <a href="#">الكترونيات</a>
+        <a href="#">حقائب</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>المنتجات</h4>
+        <a href="#">ملابس نسائية</a>
+        <a href="#">احذية رجالية</a>
+        <a href="#">اكسسوارات</a>
+        <a href="#">الكترونيات</a>
+        <a href="#">حقائب</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>المنتجات</h4>
+        <a href="#">ملابس نسائية</a>
+        <a href="#" class="new">جديد</a>
+        <a href="#">ملابس اطفال</a>
+        <a href="#">اكسسوارات</a>
+        <a href="#">الكترونيات</a>
+        <a href="#">حقائب</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-logo">
+        <div class="logo-bag">ألك</div>
+        <span>ALECK</span>
+      </div>
+
+      <div class="copyright">
+        © 2026 Aleck Store. team project.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ============================================
+    // CATEGORY FILTER FUNCTIONALITY
+    // ============================================
+    // Filters products by category when a category button is clicked
+    // If categoryId is null, shows all products
+    function filterByCategory(categoryId) {
+      const url = categoryId ? `?categoryId=${categoryId}` : '?categoryId=';
+      window.location.href = url;
+    }
+
+    // ============================================
+    // CATEGORY SCROLL FUNCTIONALITY
+    // ============================================
+    // Scrolls the category list horizontally for better navigation
+    // direction: -1 for left scroll, 1 for right scroll
+    function scrollCategories(direction) {
+      const container = document.getElementById('categoriesScroll');
+      const scrollAmount = 200; // pixels to scroll
+      container.scrollLeft += (direction * scrollAmount);
+    }
+
+    // ============================================
+    // CAROUSEL NAVIGATION FUNCTIONALITY
+    // ============================================
+    // Manages the banner product carousel navigation
+    let carouselIndex = 0;
+
+    // Move to next carousel item
+    function carouselNext() {
+      const carousel = document.getElementById('carousel');
+      const items = carousel.children;
+      if (carouselIndex < items.length - 1) {
+        carouselIndex++;
+        updateCarousel();
+      }
+    }
+
+    // Move to previous carousel item
+    function carouselPrev() {
+      if (carouselIndex > 0) {
+        carouselIndex--;
+        updateCarousel();
+      }
+    }
+
+    // Update carousel position based on current index
+    function updateCarousel() {
+      const carousel = document.getElementById('carousel');
+      const scrollAmount = 120; // approximate width of each carousel item
+      carousel.scrollLeft = carouselIndex * scrollAmount;
+    }
+
+    // ============================================
+    // ADD TO CART FUNCTIONALITY
+    // ============================================
+    // Adds product to cart, increments badge counter, and shows notification
+    function addToCart(productId, productName) {
+      // Get current cart count from badge
+      const badge = document.querySelector('.cart-badge');
+      let count = parseInt(badge.textContent) || 0;
+      count++;
+      badge.textContent = count;
+
+      // Show success notification
+      showNotification(`تم إضافة "${productName}" إلى السلة`);
+
+      // TODO: Send cart data to server via AJAX to persist in database
+    }
+
+    // ============================================
+    // SHARE PRODUCT FUNCTIONALITY
+    // ============================================
+    // Shares product using Web Share API (mobile devices) or copies link to clipboard (desktop)
+    function shareProduct(productName, productId) {
+      const text = `تحقق من ${productName} على ALECK Store`;
+
+      // Try to use Web Share API if available (most mobile browsers support it)
+      if (navigator.share) {
+        navigator.share({
+          title: 'ALECK Store',
+          text: text,
+          url: window.location.href
+        }).catch(err => console.log('Error sharing:', err));
+      } else {
+        // Fallback for desktop browsers: copy product link to clipboard
+        navigator.clipboard.writeText(`${productName} - ${window.location.href}`).then(() => {
+          showNotification('تم نسخ رابط المنتج إلى الحافظة');
+        });
+      }
+    }
+
+    // ============================================
+    // NOTIFICATION HELPER
+    // ============================================
+    // Displays a temporary notification message that auto-dismisses after 2 seconds
+    // Used for confirming user actions (add to cart, copy link, etc.)
+    function showNotification(message) {
+      // Create notification element
+      const notif = document.createElement('div');
+      notif.textContent = message;
+      notif.style.cssText = 'position:fixed;top:20px;right:20px;background:#2aba70;color:white;padding:15px 20px;border-radius:8px;z-index:9999;animation:slideIn 0.3s ease;';
+      document.body.appendChild(notif);
+
+      // Auto-dismiss notification after 2 seconds with slide-out animation
+      setTimeout(() => {
+        notif.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => notif.remove(), 300);
+      }, 2000);
+    }
+
+    // ============================================
+    // SEARCH FUNCTIONALITY
+    // ============================================
+    // Allows user to search products by pressing Enter in the search box
+    document.querySelector('.search-box')?.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        const searchTerm = this.value;
+        alert(`البحث عن: ${searchTerm}`);
+        // TODO: Implement actual search functionality
+      }
+    });
+
+    // ============================================
+    // CATEGORY BUTTON ACTIVE STATE
+    // ============================================
+    // Manages visual feedback when category buttons are clicked
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        // Remove active class from all category buttons
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        // Add active class to clicked button
+        this.classList.add('active');
+      });
+    });
+
+    // ============================================
+    // ANIMATION STYLES INJECTION
+    // ============================================
+    // Injects CSS animations for notification slide-in and slide-out effects
+    const style = document.createElement('style');
+    style.textContent = `
+      /* Slide-in animation from right side */
+      @@keyframes slideIn {
+        from { transform: translateX(400px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+      /* Slide-out animation to right side */
+      @@keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(400px); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+
+  <script src="~/js/site.js" asp-append-version="true"></script>
+  <script>
+    // ============================================
+    // ADD TO CART AJAX HANDLER
+    // ============================================
+    // Submits add to cart request via AJAX without page redirect
+    function addToCartAjax(event, productId, productName) {
+      event.preventDefault();
+
+      const form = document.getElementById('addToCartForm-' + productId);
+      const formData = new FormData(form);
+
+      // Send AJAX request to AddToCart action
+      fetch('@Url.Action("AddToCart", "HomeScreen")', {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          // Show success notification with product name
+          showNotification(data.message, 'success');
+          // Update cart count in header
+          updateCartBadge(data.totalQuantity);
+        } else {
+          // Show error notification
+          showNotification(data.message, 'error');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showNotification('حدث خطأ، يرجى المحاولة مرة أخرى', 'error');
+      });
+    }
+
+    // ============================================
+    // UPDATE CART BADGE
+    // ============================================
+    // Updates the cart badge number in the header
+    function updateCartBadge(count) {
+      const badge = document.querySelector('.cart-badge');
+      if (badge) {
+        badge.textContent = count;
+      }
+    }
+
+    // ============================================
+    // NOTIFICATION SYSTEM
+    // ============================================
+    // Displays toast notifications at the top of page
+    function showNotification(message, type = 'success') {
+      // Create notification container if doesn't exist
+      let container = document.getElementById('notificationContainer');
+      if (!container) {
+        container = document.createElement('div');
+        container.id = 'notificationContainer';
+        container.style.cssText = 'position:fixed;top:20px;right:20px;z-index:10000;';
+        document.body.appendChild(container);
+      }
+
+      // Create notification element
+      const notif = document.createElement('div');
+      const bgColor = type === 'success' ? '#2aba70' : '#ff4d64';
+      notif.style.cssText = `
+        background: ${bgColor};
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        animation: slideIn 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        font-weight: 500;
+        min-width: 300px;
+      `;
+      notif.textContent = message;
+      container.appendChild(notif);
+
+      // Auto-dismiss after 3 seconds
+      setTimeout(() => {
+        notif.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => notif.remove(), 300);
+      }, 3000);
+    }
+
+    // Additional product-specific initialization
+    window.addEventListener('DOMContentLoaded', function() {
+        // Ensure all images have proper error handling
+        initializeImageHandling();
+    });
+  </script>
+
+</body>
+</html>

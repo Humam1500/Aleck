@@ -1,0 +1,247 @@
+@model List<Aleck.Models.CartItem>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سلة التسوق - ALECK</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * { font-family: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+        body { background: #f7f7f7; }
+        .topbar { background: #edf5fc; padding: 15px 0; display: flex; align-items: center; }
+        .nav-wrapper { display: flex; justify-content: space-between; align-items: center; flex-direction: row-reverse; width: 92%; max-width: 1320px; margin: auto; }
+        .logo { font-size: 28px; font-weight: 700; color: #30a4ff; }
+        .nav-center { display: flex; gap: 30px; list-style: none; }
+        .nav-center a { text-decoration: none; color: #222; font-weight: 600; }
+        .nav-icons { display: flex; gap: 20px; font-size: 22px; flex-direction: row-reverse; }
+        .container { width: 92%; max-width: 1320px; margin: auto; }
+        .page-title-block { padding: 30px 0; }
+        .page-title-block h1 { font-size: 32px; margin-bottom: 10px; }
+        .cart-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin: 30px 0; }
+        .cart-table-header { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 20px; background: #f0f0f0; padding: 15px; border-radius: 8px; font-weight: 600; }
+        .cart-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 20px; padding: 15px; border-bottom: 1px solid #eee; align-items: center; }
+        .cart-product { display: flex; gap: 15px; align-items: center; }
+        .item-image { width: 80px; height: 80px; background: #e0e0e0; border-radius: 8px; }
+        .qty-box { display: flex; gap: 5px; border: 1px solid #ddd; border-radius: 5px; }
+        .qty-box button { width: 28px; height: 28px; border: none; background: white; cursor: pointer; font-weight: bold; }
+        .qty-box span { width: 35px; display: flex; align-items: center; justify-content: center; }
+        .subtotal-row { display: flex; justify-content: space-between; align-items: center; }
+        .trash-btn { background: none; border: none; color: #ff4d64; cursor: pointer; font-size: 18px; }
+        .cart-summary { background: white; padding: 20px; border-radius: 8px; height: fit-content; }
+        .summary-line { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .summary-line.total { font-size: 18px; font-weight: 700; color: #222; border: none; padding-top: 15px; }
+        .summary-line.total strong { color: #f2b321; }
+        .btn { width: 100%; padding: 12px; background: #3aa6ff; color: white; border: none; border-radius: 5px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 15px; }
+        .empty-cart { text-align: center; padding: 60px 20px; }
+        .empty-cart i { font-size: 80px; color: #ddd; margin-bottom: 20px; }
+        .empty-cart h2 { color: #999; margin-bottom: 20px; }
+        .empty-cart a { display: inline-block; background: #3aa6ff; color: white; padding: 12px 30px; border-radius: 5px; text-decoration: none; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="topbar">
+        <div class="nav-wrapper">
+            <div class="logo">ALECK</div>
+
+            <nav class="nav-center">
+                <a asp-controller="HomeScreen" asp-action="homescreen">الرئيسية</a>
+                <a asp-controller="HomeScreen" asp-action="to_market">التسوق</a>
+                <a asp-controller="HomeScreen" asp-action="buy_page">الشراء</a>
+            </nav>
+
+            <div class="nav-icons">
+                <a href="#"><i class="fa-regular fa-user"></i></a>
+                <a asp-controller="HomeScreen" asp-action="fav_page"><i class="fa-regular fa-heart"></i></a>
+                <a asp-controller="HomeScreen" asp-action="cart_page">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container cart-page-main">
+        <!-- Page Title Section -->
+        <section class="page-title-block">
+            <h1>سلة التسوق</h1>
+            <p>الصفحة الرئيسية <i class="fa-solid fa-chevron-left"></i> سلة التسوق</p>
+        </section>
+
+        <!-- Cart Layout: Items on left, Summary on right -->
+        <section class="cart-layout">
+            <!-- Cart Items Table -->
+            <div class="cart-table-box">
+                @if (Model == null || Model.Count == 0)
+                {
+                    <!-- Empty Cart Message -->
+                    <div class="empty-cart">
+                        <div>
+                            <i class="fa-solid fa-shopping-cart"></i>
+                            <h2>سلة التسوق فارغة</h2>
+                            <p>لم تقم بإضافة أي منتجات إلى السلة حتى الآن</p>
+                            <a asp-controller="HomeScreen" asp-action="homescreen">متابعة التسوق</a>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <!-- Cart Table Header -->
+                    <div class="cart-table-header">
+                        <span>المنتج</span>
+                        <span>السعر</span>
+                        <span>الكمية</span>
+                        <span>المجموع</span>
+                    </div>
+
+                    <!-- Loop through cart items and display each one -->
+                    var products = ViewBag.Products as Dictionary<int, Aleck.Models.Product> ?? new Dictionary<int, Aleck.Models.Product>();
+
+                    foreach (var item in Model)
+                    {
+                        var product = products.ContainsKey(item.ProductId) ? products[item.ProductId] : null;
+                        if (product != null)
+                        {
+                            <div class="cart-row">
+                                <!-- Product Info -->
+                                <div class="cart-product">
+                                    <img src="@product.ImageUrl" class="item-image" alt="@product.Name" style="width:80px;height:80px;object-fit:cover;border-radius:8px;" />
+                                    <div>
+                                        <strong>@product.Name</strong>
+                                        <p style="color:#999;font-size:14px;">@product.Description</p>
+                                    </div>
+                                </div>
+
+                                <!-- Price -->
+                                <div style="text-align:center;">@product.Price د.ع</div>
+
+                                <!-- Quantity Control -->
+                                <div class="qty-box">
+                                    <form method="post" asp-action="UpdateCartQuantity" style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="cartItemId" value="@item.Id" />
+                                        <input type="hidden" name="quantity" value="@(item.Quantity + 1)" />
+                                        <button type="submit">+</button>
+                                    </form>
+                                    <span>@item.Quantity</span>
+                                    <form method="post" asp-action="UpdateCartQuantity" style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="cartItemId" value="@item.Id" />
+                                        <input type="hidden" name="quantity" value="@(item.Quantity - 1)" />
+                                        <button type="submit">-</button>
+                                    </form>
+                                </div>
+
+                                <!-- Subtotal and Remove Button -->
+                                <div class="subtotal-row">
+                                    <span>@((decimal)product.Price * item.Quantity) د.ع</span>
+                                    <form method="post" asp-action="RemoveFromCart" style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="cartItemId" value="@item.Id" />
+                                        <button type="submit" class="trash-btn" title="حذف من السلة">
+                                            <i class="fa-regular fa-trash-can"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        }
+                    }
+                }
+            </div>
+
+            <!-- Cart Summary Sidebar: Shows totals and checkout button -->
+            <aside class="cart-summary">
+                <h2>ملخص الطلب</h2>
+
+                @if (Model != null && Model.Count > 0)
+                {
+                    var products = ViewBag.Products as Dictionary<int, Aleck.Models.Product> ?? new Dictionary<int, Aleck.Models.Product>();
+                    decimal total = 0;
+                    int itemCount = 0;
+                    
+                    foreach (var item in Model)
+                    {
+                        if (products.ContainsKey(item.ProductId))
+                        {
+                            var product = products[item.ProductId];
+                            total += (decimal)product.Price * item.Quantity;
+                            itemCount += item.Quantity;
+                        }
+                    }
+
+                    <!-- Summary Lines: Subtotal and Total -->
+                    <div class="summary-line">
+                        <span>عدد المنتجات</span>
+                        <span>@itemCount</span>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>المجموع الفرعي</span>
+                        <span>@total د.ع</span>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>الشحن</span>
+                        <span>مجاني</span>
+                    </div>
+
+                    <div class="summary-line total">
+                        <span>الإجمالي</span>
+                        <strong>@total د.ع</strong>
+                    </div>
+
+                    <!-- Checkout Button -->
+                    <a asp-controller="HomeScreen" asp-action="buy_page" class="btn">إكمال الشراء</a>
+                }
+            </aside>
+        </section>
+    </main>
+
+    <script>
+        // Show notification when item is added
+        window.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('added') === 'true') {
+                showNotification('تم إضافة المنتج إلى السلة بنجاح');
+            }
+        });
+
+        // Notification helper
+        function showNotification(message) {
+            const notif = document.createElement('div');
+            notif.textContent = message;
+            notif.style.cssText = 'position:fixed;top:20px;right:20px;background:#2aba70;color:white;padding:15px 20px;border-radius:8px;z-index:9999;animation:slideIn 0.3s ease;';
+            document.body.appendChild(notif);
+
+            setTimeout(() => {
+                notif.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notif.remove(), 300);
+            }, 2000);
+        }
+
+        // Add animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @@keyframes slideIn {
+                from { transform: translateX(400px); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @@keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(400px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        // Initialize image handling for cart images
+        window.addEventListener('DOMContentLoaded', function() {
+            initializeImageHandling();
+        });
+    </script>
+
+</body>
+</html>

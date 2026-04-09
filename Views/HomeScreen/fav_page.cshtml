@@ -1,0 +1,123 @@
+﻿@model List<Aleck.Models.Product>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>المفضلة - ALECK</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * { font-family: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+    </style>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="container nav-wrapper">
+            <div class="logo">ALECK</div>
+
+            <nav class="nav-center">
+                <a asp-controller="HomeScreen" asp-action="homescreen">الرئيسية</a>
+                <a asp-controller="HomeScreen" asp-action="to_market">التسوق</a>
+                <li><a asp-controller="HomeScreen" asp-action="buy_page">الشراء</a></li>
+            </nav>
+
+            <div class="nav-icons">
+                <a href="#"><i class="fa-regular fa-user"></i></a>
+                <a href="#"><i class="fa-solid fa-heart"></i></a>
+                <a href="#"><i class="fa-solid fa-cart-shopping"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container favorites-page">
+        <section class="page-title-block">
+            <h1>المفضلة</h1>
+            <p>الصفحة الرئيسية <i class="fa-solid fa-chevron-left"></i> المفضلة</p>
+        </section>
+
+        <section class="favorites-grid">
+            @if (Model == null || !Model.Any())
+            {
+                <p>لم تقم بإضافة عناصر للمفضلة بعد.</p>
+            }
+            else
+            {
+                foreach(var p in Model)
+                {
+                    <article class="product-card">
+                        <form asp-controller="HomeScreen" asp-action="RemoveFavorite" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="productId" value="@p.Id" />
+                            <button class="fav-remove" type="submit"><i class="fa-solid fa-heart"></i></button>
+                        </form>
+                        <div class="product-card-image" style="background-image:url('@p.ImageUrl');background-size:cover;background-position:center;height:160px;border-radius:8px;"></div>
+                        <p class="stock">@p.Stock فقط</p>
+                        <h3>@p.Name</h3>
+                        <p class="small-muted">@p.Description</p>
+                        <div class="product-price">
+                            <span class="new">@p.Price د.ع</span>
+                        </div>
+                        <div class="card-bottom">
+                            <span>5.0(10) ⭐</span>
+                            <button ><i class="fa-solid fa-cart-shopping"></i></button>
+                        </div>
+                    </article>
+                }
+            }
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-links">
+            <div>
+                <h4>المنتجات</h4>
+                <a href="#">ملابس نسائية</a>
+                <a href="#">أحذية رجالية</a>
+                <a href="#">اكسسوارات</a>
+                <a href="#">الكترونيات</a>
+                <a href="#">حقائب</a>
+            </div>
+            <div>
+                <h4>المنتجات</h4>
+                <a href="#">ملابس نسائية</a>
+                <a href="#">أحذية رجالية</a>
+                <a href="#">اكسسوارات</a>
+                <a href="#">الكترونيات</a>
+                <a href="#">حقائب</a>
+            </div>
+            <div>
+                <h4>المنتجات</h4>
+                <a href="#">ملابس نسائية</a>
+                <a href="#">أحذية رجالية</a>
+                <a href="#">اكسسوارات</a>
+                <a href="#">الكترونيات</a>
+                <a href="#">حقائب</a>
+            </div>
+            <div>
+                <h4>المنتجات</h4>
+                <a href="#">ملابس نسائية</a>
+                <a href="#">أحذية رجالية</a>
+                <a href="#">اكسسوارات</a>
+                <a href="#">الكترونيات</a>
+                <a href="#">حقائب</a>
+            </div>
+            <div>
+                <h4>المنتجات</h4>
+                <a href="#">ملابس نسائية</a>
+                <a href="#">أحذية رجالية</a>
+                <a href="#">اكسسوارات</a>
+                <a href="#">الكترونيات</a>
+                <a href="#">حقائب</a>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>© 2026 Aleck Store. team project.</p>
+            <div class="logo">ALECK</div>
+        </div>
+    </footer>
+
+</body>
+</html>
